@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InAmigos Foundation — Roots of Change</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#16C47F;
+    --green-dark:#0E9C63;
+    --green-tint:#EAF9F2;
+    --bg-alt:#F4FBF8;
+    --white:#FFFFFF;
+    --orange:#FF7A1A;
+    --orange-dark:#E4650A;
+    --ink:#152A22;
+    --muted:#5C6E68;
+    --line:#DCEEE5;
+    --shadow: 0 12px 30px -12px rgba(20,60,45,0.18);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Poppins', sans-serif; line-height:1.2; letter-spacing:-0.01em;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  section{padding:96px 0;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:13px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--green-dark);
+    background:var(--green-tint); padding:7px 16px; border-radius:99px;
+    margin-bottom:18px;
+  }
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); font-weight:700;}
+  .section-head p{color:var(--muted); margin-top:14px; font-size:16.5px;}
+  .btn{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:15px;
+    padding:14px 28px; border-radius:99px; border:none; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--orange); color:var(--white); box-shadow:0 10px 24px -8px rgba(255,122,26,0.55);}
+  .btn-primary:hover{background:var(--orange-dark);}
+  .btn-outline{background:transparent; color:var(--green-dark); border:1.5px solid var(--green); }
+  .btn-outline:hover{background:var(--green-tint);}
+  .btn-ghost-white{background:rgba(255,255,255,0.14); color:var(--white); border:1.5px solid rgba(255,255,255,0.55);}
+  .btn-ghost-white:hover{background:rgba(255,255,255,0.24);}
+  .btn-sm{padding:10px 20px; font-size:13.5px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-weight:700; font-size:19px;}
+  .logo-mark{width:38px; height:38px; border-radius:11px; background:linear-gradient(145deg,var(--green),var(--green-dark)); display:flex; align-items:center; justify-content:center;}
+  .nav-links{display:flex; gap:34px; font-weight:500; font-size:14.5px; color:var(--ink);}
+  .nav-links a{position:relative; padding:6px 0;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--green);transition:width .2s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
+  .nav-toggle span{width:24px; height:2px; background:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:radial-gradient(120% 140% at 85% -10%, #DFF6EA 0%, var(--bg-alt) 45%, var(--white) 75%);
+    padding:80px 0 40px;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .hero h1{font-size:clamp(36px,4.6vw,58px); font-weight:800;}
+  .hero h1 em{font-style:normal; color:var(--green-dark); position:relative; white-space:nowrap;}
+  .hero p.lead{color:var(--muted); font-size:18px; margin:22px 0 32px; max-width:480px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:34px; margin-top:44px; flex-wrap:wrap;}
+  .hero-stats div strong{display:block; font-family:'Poppins',sans-serif; font-size:24px; font-weight:700; color:var(--green-dark);}
+  .hero-stats div span{font-size:13px; color:var(--muted);}
+  .hero-visual{position:relative; aspect-ratio:1/1; max-width:460px; margin:0 auto;}
+  .ring-orbit{position:absolute; inset:0; border-radius:50%; border:1.5px dashed #BFE7D3; animation:spin 40s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .hero-blob{
+    position:absolute; inset:8%; border-radius:42% 58% 63% 37% / 45% 41% 59% 55%;
+    background:linear-gradient(155deg, var(--green) 0%, var(--green-dark) 100%);
+    display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow);
+  }
+  .hero-card{
+    position:absolute; background:var(--white); border-radius:16px; box-shadow:var(--shadow);
+    padding:14px 18px; font-family:'Poppins',sans-serif; font-weight:600; font-size:13px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-card.c1{top:6%; left:-4%;}
+  .hero-card.c2{bottom:8%; right:-6%;}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--orange);}
+
+  .wave-divider{display:block; width:100%; height:70px; margin-top:-2px;}
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:28px;
+  }
+
+  /* ---------- DONATION ---------- */
+  .donate-section{background:var(--bg-alt);}
+  .donate-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:48px; align-items:stretch;}
+  .ring-card{
+    background:var(--white); border-radius:24px; box-shadow:var(--shadow); padding:36px;
+    display:flex; flex-direction:column; align-items:center; text-align:center; border:1px solid var(--line);
+  }
+  .progress-ring{
+    width:190px; height:190px; border-radius:50%;
+    background:conic-gradient(var(--green) 0deg 252deg, #E7F3ED 252deg 360deg);
+    display:flex; align-items:center; justify-content:center; position:relative; margin-bottom:22px;
+  }
+  .progress-ring::before{content:'';position:absolute; inset:14px; background:var(--white); border-radius:50%;}
+  .progress-ring .label{position:relative; font-family:'Poppins',sans-serif;}
+  .progress-ring .label strong{display:block; font-size:26px; font-weight:700; color:var(--green-dark);}
+  .progress-ring .label span{font-size:12px; color:var(--muted);}
+  .ring-card .goal-text{font-size:14px; color:var(--muted); margin-bottom:20px;}
+  .pay-methods{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:22px;}
+  .pay-chip{
+    border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:12.5px; font-weight:600;
+    color:var(--ink); background:var(--bg-alt); display:flex; align-items:center; gap:6px;
+  }
+  .impact-list{display:flex; flex-direction:column; gap:14px;}
+  .impact-row{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:14px; padding:18px 22px;
+  }
+  .impact-row .amt{font-family:'Poppins',sans-serif; font-weight:700; color:var(--green-dark); min-width:74px;}
+  .impact-row .what{font-size:14.5px; color:var(--ink); flex:1; margin-left:6px;}
+  .donate-actions{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+
+  /* ---------- IMPACT STATS ---------- */
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .stat-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:32px 22px; text-align:center;
+  }
+  .stat-icon{
+    width:56px; height:56px; border-radius:16px; background:var(--green-tint); color:var(--green-dark);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+  }
+  .stat-card strong{display:block; font-family:'Poppins',sans-serif; font-size:30px; font-weight:800; color:var(--ink);}
+  .stat-card span{font-size:13.5px; color:var(--muted); font-weight:500;}
+
+  /* ---------- STORIES ---------- */
+  .stories-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .story-card{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); background:var(--white); display:flex; flex-direction:column;}
+  .story-img{height:190px; display:flex; align-items:center; justify-content:center; font-size:44px;}
+  .story-img.g1{background:linear-gradient(135deg,#FFD9B8,#FF7A1A);}
+  .story-img.g2{background:linear-gradient(135deg,#BFE9FF,#3AA0DB);}
+  .story-img.g3{background:linear-gradient(135deg,#C9F2DA,#16C47F);}
+  .story-body{padding:22px; flex:1; display:flex; flex-direction:column;}
+  .story-body h4{font-size:18px; margin-bottom:8px;}
+  .story-body p{color:var(--muted); font-size:14.5px; flex:1;}
+  .read-more{margin-top:16px; font-weight:600; font-size:14px; color:var(--green-dark); display:inline-flex; align-items:center; gap:6px;}
+  .story-extra{
+    max-height:0; overflow:hidden; opacity:0; color:var(--muted); font-size:14.5px;
+    transition:max-height .3s ease, opacity .3s ease, margin-top .3s ease;
+  }
+  .story-extra.open{max-height:200px; opacity:1; margin-top:10px;}
+
+  /* ---------- CAMPAIGNS ---------- */
+  .campaigns-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .camp-card{
+    border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); color:var(--white);
+    display:flex; flex-direction:column; gap:14px; min-height:230px;
+  }
+  .camp-card.c1{background:linear-gradient(155deg,#FF9A3D,#E4650A);}
+  .camp-card.c2{background:linear-gradient(155deg,#3AC5A0,#0E9C63);}
+  .camp-card.c3{background:linear-gradient(155deg,#4FA6E0,#2678B0);}
+  .camp-card.c4{background:linear-gradient(155deg,#C868D9,#8C3AA8);}
+  .camp-icon{width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,0.22); display:flex; align-items:center; justify-content:center;}
+  .camp-card h4{font-size:18px;}
+  .camp-meta{font-size:12.5px; opacity:0.92; display:flex; flex-direction:column; gap:4px;}
+  .camp-card .btn{margin-top:auto; align-self:flex-start;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-section{background:var(--bg-alt);}
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .stars{color:var(--orange); font-size:15px; letter-spacing:2px; margin-bottom:14px;}
+  .testi-card p{font-size:15.5px; color:var(--ink); margin-bottom:18px;}
+  .testi-who{display:flex; align-items:center; gap:12px;}
+  .avatar{width:38px; height:38px; border-radius:50%; background:var(--green); color:var(--white); display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:700; font-size:14px;}
+  .testi-who strong{font-size:14px; display:block;}
+  .testi-who span{font-size:12px; color:var(--muted);}
+
+  /* ---------- VOLUNTEER FORM ---------- */
+  .volunteer-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:52px; align-items:center;}
+  .volunteer-info h2{margin-bottom:16px;}
+  .volunteer-info p{color:var(--muted); margin-bottom:26px;}
+  .interest-tags{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{background:var(--green-tint); color:var(--green-dark); font-size:13px; font-weight:600; padding:8px 14px; border-radius:99px;}
+  .form-card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:32px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:13px; font-weight:600; margin-bottom:7px; color:var(--ink);}
+  .field input, .field select{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+    font-family:'Inter',sans-serif; font-size:14.5px; background:var(--bg-alt); transition:border-color .15s;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--green);}
+  .form-card .btn{width:100%; justify-content:center; margin-top:6px;}
+  .form-note{font-size:12px; color:var(--muted); text-align:center; margin-top:14px;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:18px;}
+  .gallery-item{
+    position:relative; border-radius:16px; box-shadow:var(--shadow); overflow:hidden; cursor:pointer;
+    background-size:cover; background-position:center; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .gallery-item:hover{transform:scale(1.015); box-shadow:0 18px 34px -12px rgba(20,60,45,0.32);}
+  .gallery-item::after{
+    content:attr(data-caption); position:absolute; left:0; right:0; bottom:0; padding:16px 18px 14px;
+    background:linear-gradient(0deg, rgba(8,26,18,0.82) 0%, rgba(8,26,18,0) 65%);
+    color:var(--white); font-family:'Poppins',sans-serif; font-weight:600; font-size:13px;
+    opacity:0; transform:translateY(6px); transition:opacity .2s ease, transform .2s ease;
+  }
+  .gallery-item:hover::after, .gallery-item:focus-visible::after{opacity:1; transform:translateY(0);}
+  .gallery-item:nth-child(1){grid-column:span 2; grid-row:span 2;}
+  .gallery-item:nth-child(2){grid-column:span 2;}
+  .gallery-item:nth-child(4){grid-column:span 2;}
+  .gallery-item:nth-child(5){grid-column:span 2; grid-row:span 2;}
+  @media (max-width:920px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:190px;}
+    .gallery-item{grid-column:span 1 !important; grid-row:span 1 !important;}
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; background:rgba(8,20,14,0.92); display:none; align-items:center; justify-content:center;
+    z-index:200; padding:40px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(880px,90vw); max-height:80vh; border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,0.5); object-fit:cover;}
+  .lightbox-close{
+    position:absolute; top:26px; right:30px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.14);
+    border:1.5px solid rgba(255,255,255,0.5); color:var(--white); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox-caption{position:absolute; bottom:34px; left:0; right:0; text-align:center; color:var(--white); font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; padding:0 20px;}
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); z-index:300;
+    background:var(--ink); color:var(--white); padding:14px 24px; border-radius:12px; font-family:'Poppins',sans-serif;
+    font-size:14px; font-weight:600; box-shadow:0 14px 30px -8px rgba(0,0,0,0.4); opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{background:var(--bg-alt);}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:40px;}
+  .contact-list{display:flex; flex-direction:column; gap:20px; margin-bottom:26px;}
+  .contact-item{display:flex; gap:14px; align-items:flex-start;}
+  .contact-icon{width:42px; height:42px; border-radius:12px; background:var(--green-tint); color:var(--green-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .contact-item strong{display:block; font-size:14.5px;}
+  .contact-item span{font-size:13.5px; color:var(--muted);}
+  .social-row{display:flex; gap:10px;}
+  .social-row a{width:38px; height:38px; border-radius:10px; background:var(--white); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--green-dark); box-shadow:var(--shadow);}
+  .map-frame{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); height:100%; min-height:340px;}
+  .map-frame iframe{width:100%; height:100%; min-height:340px; border:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0F241A; color:#DDEFE6; padding:64px 0 26px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; margin-bottom:48px;}
+  .footer-logo{display:flex; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-weight:700; font-size:18px; color:var(--white); margin-bottom:14px;}
+  footer p.desc{font-size:13.5px; color:#9FC2B2; max-width:280px;}
+  footer h5{font-family:'Poppins',sans-serif; font-size:14px; margin-bottom:16px; color:var(--white);}
+  footer ul li{margin-bottom:10px;}
+  footer ul li a{font-size:13.5px; color:#9FC2B2; transition:color .15s;}
+  footer ul li a:hover{color:var(--green);}
+  .newsletter{display:flex; gap:8px; margin-top:6px;}
+  .newsletter input{flex:1; padding:11px 14px; border-radius:9px; border:1px solid #234436; background:#153126; color:var(--white); font-size:13px;}
+  .newsletter input::placeholder{color:#7FA695;}
+  .newsletter button{padding:11px 16px; border-radius:9px; border:none; background:var(--green); color:var(--white); font-weight:600; font-size:13px; cursor:pointer; font-family:'Poppins',sans-serif;}
+  .footer-bottom{border-top:1px solid #1E3B2E; padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12.5px; color:#7FA695;}
+  .footer-bottom .social-row a{background:#153126; border-color:#234436; color:#DDEFE6;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+    .hero .wrap{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-left:auto; margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .hero-visual{margin-top:36px;}
+    .donate-grid, .volunteer-grid, .contact-grid{grid-template-columns:1fr;}
+    .stats-grid, .stories-grid, .testi-grid, .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .campaigns-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    section{padding:64px 0;}
+    .stats-grid, .stories-grid, .testi-grid, .gallery-grid, .campaigns-grid, .footer-grid{grid-template-columns:1fr;}
+  }
+  :focus-visible{outline:2.5px solid var(--orange); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.3 4 9.2 4C10.7 4 12 4.8 12 4.8C12 4.8 13.3 4 14.8 4C17.7 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" fill="white"/></svg>
+      </span>
+      InAmigos Foundation
+    </a>
+    <ul class="nav-links">
+      <li><a href="#donate">Donate</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#campaigns">Campaigns</a></li>
+      <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#donate" class="btn btn-primary btn-sm">❤ Donate Now</a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">🌱 500+ Volunteers Strong</span>
+      <h1>Small acts, planted <em>together</em>, grow into real change.</h1>
+      <p class="lead">InAmigos Foundation connects donors, volunteers and communities to deliver education, healthcare and environmental action where it's needed most.</p>
+      <div class="hero-actions">
+        <a href="#donate" class="btn btn-primary">❤ Donate Now</a>
+        <a href="#volunteer" class="btn btn-outline">🤝 Become a Volunteer</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>50,000+</strong><span>Lives Impacted</span></div>
+        <div><strong>150+</strong><span>Projects Delivered</span></div>
+        <div><strong>25</strong><span>States Reached</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring-orbit"></div>
+      <div class="hero-blob">
+        <svg width="90" height="90" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.3 4 9.2 4C10.7 4 12 4.8 12 4.8C12 4.8 13.3 4 14.8 4C17.7 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" fill="white" fill-opacity="0.95"/></svg>
+      </div>
+      <div class="hero-card c1"><span class="dot"></span> 12,000+ Volunteers</div>
+      <div class="hero-card c2"><span class="dot"></span> ₹500 = 1 School Kit</div>
+    </div>
+  </div>
+  <svg class="wave-divider" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C360,90 1080,0 1440,40 L1440,70 L0,70 Z" fill="#F4FBF8"/></svg>
+</section>
+
+<!-- ================= DONATION ================= -->
+<section class="donate-section" id="donate">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">❤️ Support Our Cause</span>
+      <h2>Your donation reaches real people, directly.</h2>
+      <p>Every rupee is tracked against a project outcome — from school kits to tree saplings. Choose one time or monthly giving.</p>
+    </div>
+    <div class="donate-grid">
+      <div class="ring-card">
+        <div class="progress-ring">
+          <div class="label"><strong>₹18.9L</strong><span>raised of ₹25L goal</span></div>
+        </div>
+        <p class="goal-text">70% funded · Winter Education Drive 2026</p>
+        <div class="pay-methods">
+          <span class="pay-chip">📱 UPI</span>
+          <span class="pay-chip">💳 Card</span>
+          <span class="pay-chip">🏦 Net Banking</span>
+        </div>
+        <div class="donate-actions">
+          <a href="#" class="btn btn-primary" onclick="handleDonate(event,'one-time gift')">❤ Donate Now</a>
+        </div>
+      </div>
+      <div>
+        <div class="impact-list">
+          <div class="impact-row"><span class="amt">₹500</span><span class="what">Provides one School Kit — books, bag &amp; stationery for a child</span></div>
+          <div class="impact-row"><span class="amt">₹1,000</span><span class="what">Feeds a family of four for one week</span></div>
+          <div class="impact-row"><span class="amt">₹2,500</span><span class="what">Plants and maintains 25 saplings for a year</span></div>
+          <div class="impact-row"><span class="amt">₹5,000</span><span class="what">Sponsors medical camp supplies for a village</span></div>
+        </div>
+        <div class="donate-actions">
+          <a href="#" class="btn btn-outline" onclick="handleDonate(event,'monthly plan')">❤ Donate Monthly</a>
+          <a href="#" class="btn btn-outline" onclick="handleDonate(event,'sponsorship')">🌟 Become a Sponsor</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT STATS ================= -->
+<section id="impact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">📈 Our Impact</span>
+      <h2>Measured progress, not just promises.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="6" r="4"/><path d="M22.5 20v-2a4 4 0 0 0-3-3.87"/><path d="M17 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <strong>50,000+</strong><span>Lives Impacted</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="12" cy="8" r="4"/></svg></div>
+        <strong>12,000+</strong><span>Volunteers</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+        <strong>150+</strong><span>Projects Completed</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <strong>25</strong><span>States Reached</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORIES ================= -->
+<section id="stories" style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">✨ Stories That Inspire</span>
+      <h2>Behind every statistic is a name.</h2>
+    </div>
+    <div class="stories-grid">
+      <article class="story-card">
+        <div class="story-img g1">👩‍🎓</div>
+        <div class="story-body">
+          <h4>Girl Education</h4>
+          <p>Meena walked 3km daily to attend our bridge school. Today she's in college studying to become a teacher herself.</p>
+          <p class="story-extra" id="extra-1">She now returns every weekend to tutor younger girls in her village, and two of her students have since enrolled in the same bridge school program that started her journey.</p>
+          <a href="#" class="read-more" onclick="toggleStory(event,1)">Read More →</a>
+        </div>
+      </article>
+      <article class="story-card">
+        <div class="story-img g2">🏥</div>
+        <div class="story-body">
+          <h4>Medical Camp</h4>
+          <p>Our rural health camp screened 1,200 villagers in a weekend, catching early-stage conditions before they became emergencies.</p>
+          <p class="story-extra" id="extra-2">Follow-up visits connected 340 patients to ongoing care at partner clinics, and the camp now runs quarterly with a growing team of volunteer doctors and nurses.</p>
+          <a href="#" class="read-more" onclick="toggleStory(event,2)">Read More →</a>
+        </div>
+      </article>
+      <article class="story-card">
+        <div class="story-img g3">🌱</div>
+        <div class="story-body">
+          <h4>Tree Plantation</h4>
+          <p>What began as one dry hillside is now home to 5,000 saplings, tended by the very community that once cleared it.</p>
+          <p class="story-extra" id="extra-3">Local families now earn seasonal income from the grove's fruit trees, giving the community a direct stake in keeping the plantation alive for years to come.</p>
+          <a href="#" class="read-more" onclick="toggleStory(event,3)">Read More →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAMPAIGNS ================= -->
+<section id="campaigns">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">📅 Campaigns &amp; Events</span>
+      <h2>Upcoming ways to get involved.</h2>
+    </div>
+    <div class="campaigns-grid">
+      <div class="camp-card c1">
+        <div class="camp-icon">🍲</div>
+        <h4>Food Drive</h4>
+        <div class="camp-meta"><span>📍 Mangaluru</span><span>📆 Aug 3, 2026</span></div>
+        <a href="#volunteer" class="btn btn-ghost-white btn-sm" onclick="handleCampaignJoin(event,'Relief Work','Food Drive')">Join Now</a>
+      </div>
+      <div class="camp-card c2">
+        <div class="camp-icon">🩺</div>
+        <h4>Health Camp</h4>
+        <div class="camp-meta"><span>📍 Udupi</span><span>📆 Aug 10, 2026</span></div>
+        <a href="#volunteer" class="btn btn-ghost-white btn-sm" onclick="handleCampaignJoin(event,'Health','Health Camp')">Join Now</a>
+      </div>
+      <div class="camp-card c3">
+        <div class="camp-icon">🎓</div>
+        <h4>Education Drive</h4>
+        <div class="camp-meta"><span>📍 Bengaluru</span><span>📆 Aug 17, 2026</span></div>
+        <a href="#volunteer" class="btn btn-ghost-white btn-sm" onclick="handleCampaignJoin(event,'Education','Education Drive')">Join Now</a>
+      </div>
+      <div class="camp-card c4">
+        <div class="camp-icon">👩‍💼</div>
+        <h4>Women Empowerment</h4>
+        <div class="camp-meta"><span>📍 Mysuru</span><span>📆 Aug 24, 2026</span></div>
+        <a href="#volunteer" class="btn btn-ghost-white btn-sm" onclick="handleCampaignJoin(event,'Women Empowerment','Women Empowerment Workshop')">Join Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testi-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">💬 Testimonials</span>
+      <h2>What our community says.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="card testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"InAmigos Foundation changed my life. The scholarship gave me a real shot at finishing school."</p>
+        <div class="testi-who"><div class="avatar">S</div><div><strong>Sinchu</strong><span>Scholarship Recipient</span></div></div>
+      </div>
+      <div class="card testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Volunteering here was unforgettable — I learned more about my own community in one weekend than I had in years."</p>
+        <div class="testi-who"><div class="avatar">A</div><div><strong>Abhi</strong><span>Volunteer</span></div></div>
+      </div>
+      <div class="card testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"I am proud to support this NGO. I can actually see where every donation goes."</p>
+        <div class="testi-who"><div class="avatar">N</div><div><strong>Nikhil</strong><span>Monthly Donor</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOLUNTEER ================= -->
+<section id="volunteer">
+  <div class="wrap volunteer-grid">
+    <div class="volunteer-info">
+      <span class="eyebrow">🤝 Join The Team</span>
+      <h2>Volunteer with InAmigos.</h2>
+      <p>Pick the cause you care about most — we'll match you with a team near you and keep you posted on upcoming drives.</p>
+      <div class="interest-tags">
+        <span class="tag">📚 Education</span>
+        <span class="tag">🌱 Environment</span>
+        <span class="tag">🏥 Health</span>
+        <span class="tag">🍲 Relief Work</span>
+        <span class="tag">👩‍💼 Women Empowerment</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <div class="field"><label for="v-name">Name</label><input id="v-name" type="text" placeholder="Your full name"></div>
+        <div class="field"><label for="v-phone">Phone</label><input id="v-phone" type="tel" placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="field"><label for="v-email">Email</label><input id="v-email" type="email" placeholder="you@example.com"></div>
+      <div class="form-row">
+        <div class="field">
+          <label for="v-interest">Area of Interest</label>
+          <select id="v-interest">
+            <option>Education</option>
+            <option>Environment</option>
+            <option>Health</option>
+            <option>Relief Work</option>
+            <option>Women Empowerment</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="v-avail">Availability</label>
+          <select id="v-avail">
+            <option>Weekends</option>
+            <option>Weekdays</option>
+            <option>Evenings</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="v-skills">Skills</label><input id="v-skills" type="text" placeholder="e.g. Teaching, First Aid, Photography"></div>
+      <button type="button" class="btn btn-primary" id="volunteer-submit" onclick="handleVolunteerSubmit(event)">Join Now</button>
+      <p class="form-note">We'll reach out within 3 working days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">📷 Photo Gallery</span>
+      <h2>Moments from the field.</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background-image:url('https://picsum.photos/seed/inamigos-trees/900/900')" onclick="openLightbox(this)" data-caption="Tree Plantation Drive — 5,000 saplings and counting" tabindex="0" role="button" aria-label="View larger photo: Tree Plantation Drive"></div>
+      <div class="gallery-item" style="background-image:url('https://picsum.photos/seed/inamigos-school/900/700')" onclick="openLightbox(this)" data-caption="Bridge School — daily classes for first-generation learners" tabindex="0" role="button" aria-label="View larger photo: Bridge School"></div>
+      <div class="gallery-item" style="background-image:url('https://picsum.photos/seed/inamigos-health/700/900')" onclick="openLightbox(this)" data-caption="Rural Health Camp — free screening for 1,200+ villagers" tabindex="0" role="button" aria-label="View larger photo: Rural Health Camp"></div>
+      <div class="gallery-item" style="background-image:url('https://picsum.photos/seed/inamigos-food/900/700')" onclick="openLightbox(this)" data-caption="Food Distribution — weekly relief kits for families" tabindex="0" role="button" aria-label="View larger photo: Food Distribution"></div>
+      <div class="gallery-item" style="background-image:url('https://picsum.photos/seed/inamigos-women/900/900')" onclick="openLightbox(this)" data-caption="Women Empowerment Workshop — skills &amp; livelihood training" tabindex="0" role="button" aria-label="View larger photo: Women Empowerment Workshop"></div>
+      <div class="gallery-item" style="background-image:url('https://picsum.photos/seed/inamigos-team/900/700')" onclick="openLightbox(this)" data-caption="Our Volunteers — 500+ hands making it happen" tabindex="0" role="button" aria-label="View larger photo: Our Volunteers"></div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">📍 Contact</span>
+      <h2>Get in touch.</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-list">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Address</strong><span>4th Cross, Kadri Road, Mangaluru, Karnataka 575002</span></div></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><div><strong>Phone</strong><span>+91 98765 43210</span></div></div>
+          <div class="contact-item"><div class="contact-icon">✉️</div><div><strong>Email</strong><span>hello@inamigosfoundation.org</span></div></div>
+        </div>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=Mangaluru%2C%20Karnataka&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" title="InAmigos Foundation location"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.3 4 9.2 4C10.7 4 12 4.8 12 4.8C12 4.8 13.3 4 14.8 4C17.7 4 20 6.5 20 9.5C20 15.5 12 21 12 21Z" fill="white"/></svg></span>
+          InAmigos Foundation
+        </div>
+        <p class="desc">Connecting communities, donors and volunteers to build lasting change across India.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#campaigns">Campaigns</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <p class="desc" style="margin-bottom:12px;">Get monthly updates on our projects.</p>
+        <div class="newsletter">
+          <input type="email" id="newsletter-email" placeholder="Your email">
+          <button type="button" onclick="handleNewsletter(event)">Subscribe</button>
+        </div>
+        <h5 style="margin-top:24px;">Follow Us</h5>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 InAmigos Foundation. All rights reserved.</span>
+      <span>Registered NGO · 80G &amp; 12A Certified</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.style.display === 'flex';
+    links.style.display = open ? 'none' : 'flex';
+    links.style.cssText += 'position:absolute; top:64px; left:0; right:0; background:white; flex-direction:column; padding:20px 24px; gap:16px; box-shadow:0 12px 20px -8px rgba(0,0,0,0.1);';
+  });
+
+  // ---------- Toast ----------
+  let toastTimer;
+  function showToast(message){
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  // ---------- Lightbox ----------
+  function openLightbox(el){
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = el.style.backgroundImage.slice(5, -2);
+    document.getElementById('lightbox-caption').textContent = el.getAttribute('data-caption') || '';
+    lb.classList.add('open');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); }
+    });
+  });
+
+  // ---------- Donate buttons ----------
+  function handleDonate(e, type){
+    e.preventDefault();
+    showToast('Thanks for choosing to give a ' + type + '! Redirecting to secure checkout…');
+  }
+
+  // ---------- Campaign Join Now ----------
+  function handleCampaignJoin(e, interest, campaignName){
+    e.preventDefault();
+    const interestSelect = document.getElementById('v-interest');
+    if (interestSelect) interestSelect.value = interest;
+    document.getElementById('volunteer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Great choice — fill in your details to join ' + campaignName + '.');
+    const nameField = document.getElementById('v-name');
+    if (nameField) setTimeout(() => nameField.focus(), 500);
+  }
+
+  // ---------- Story Read More ----------
+  function toggleStory(e, id){
+    e.preventDefault();
+    const extra = document.getElementById('extra-' + id);
+    const link = e.currentTarget;
+    const isOpen = extra.classList.toggle('open');
+    link.textContent = isOpen ? 'Read Less ←' : 'Read More →';
+  }
+
+  // ---------- Volunteer form submit ----------
+  function handleVolunteerSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('v-name').value.trim();
+    const email = document.getElementById('v-email').value.trim();
+    const phone = document.getElementById('v-phone').value.trim();
+    if (!name || !email || !phone){
+      showToast('Please fill in your name, email and phone to continue.');
+      return;
+    }
+    showToast('Thanks ' + name.split(' ')[0] + '! Your volunteer application is in — we\'ll be in touch soon.');
+    document.getElementById('v-name').value = '';
+    document.getElementById('v-email').value = '';
+    document.getElementById('v-phone').value = '';
+    document.getElementById('v-skills').value = '';
+  }
+
+  // ---------- Newsletter ----------
+  function handleNewsletter(e){
+    e.preventDefault();
+    const emailField = document.getElementById('newsletter-email');
+    const email = emailField.value.trim();
+    if (!email || !email.includes('@')){
+      showToast('Please enter a valid email to subscribe.');
+      return;
+    }
+    showToast('Subscribed! Watch your inbox for monthly updates.');
+    emailField.value = '';
+  }
+</script>
+</body>
+</html>
